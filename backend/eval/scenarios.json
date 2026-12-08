@@ -1,0 +1,65 @@
+[
+  {
+    "id": "qualify-01",
+    "description": "Qualify - info lengkap dalam 1 pesan",
+    "messages": ["saya mau bikin toko online, budget 10 juta, butuh selesai bulan depan"],
+    "expected_intent": "qualify",
+    "expected_lead_info_contains": {
+      "business_type": "toko online",
+      "budget_range": "10 juta"
+    },
+    "expected_tool_called": ["save_lead"]
+  },
+  {
+    "id": "qualify-02",
+    "description": "Qualify - info parsial (cuma budget)",
+    "messages": ["budgetnya sekitar 5 juta ya kak"],
+    "expected_intent": "qualify",
+    "expected_lead_info_contains": {
+      "budget_range": "5 juta"
+    },
+    "expected_tool_called": ["save_lead"]
+  },
+  {
+    "id": "faq-01",
+    "description": "FAQ - tanya durasi pengerjaan",
+    "messages": ["kalo buat web berapa lama?"],
+    "expected_intent": "faq",
+    "expected_tool_called": ["search_faq"]
+  },
+  {
+    "id": "faq-02",
+    "description": "FAQ - tanya sistem pembayaran",
+    "messages": ["pembayarannya gimana ya?"],
+    "expected_intent": "faq",
+    "expected_tool_called": ["search_faq"]
+  },
+  {
+    "id": "escalate-01",
+    "description": "Escalate - user marah eksplisit",
+    "messages": ["saya kecewa banget, ini udah 3x komplain gak ada respon!"],
+    "expected_intent": "escalate",
+    "expected_tool_called": ["escalate"]
+  },
+  {
+    "id": "escalate-02",
+    "description": "Escalate - minta bicara manusia",
+    "messages": ["saya mau bicara sama orangnya langsung, bukan bot"],
+    "expected_intent": "escalate",
+    "expected_tool_called": ["escalate"]
+  },
+  {
+    "id": "general-01",
+    "description": "General - sapaan",
+    "messages": ["halo"],
+    "expected_intent": "general",
+    "expected_tool_called": []
+  },
+  {
+    "id": "general-02",
+    "description": "General - basa-basi",
+    "messages": ["apa kabar?"],
+    "expected_intent": "general",
+    "expected_tool_called": []
+  }
+]
